@@ -6,10 +6,10 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- 1. 构建下拉菜单 ---------- */
   if (nav && !nav.dataset.menuBuilt) {
     var links = Array.prototype.slice.call(nav.querySelectorAll(':scope > a'));
-    var pLink = links.filter(function (a) { return /products\.html/.test(a.getAttribute('href') || ''); })[0];
-    var jLink = links.filter(function (a) { return /projects\.html/.test(a.getAttribute('href') || ''); })[0];
+    var pLink = links.filter(function (a) { return /(^|\/)products(\.html)?$/.test(a.getAttribute('href') || ''); })[0];
+    var jLink = links.filter(function (a) { return /(^|\/)projects(\.html)?$/.test(a.getAttribute('href') || ''); })[0];
     // 相对前缀：products 页里导航写成 ../products.html
-    var base = pLink ? (pLink.getAttribute('href') || '').replace('products.html', '') : '';
+    var base = pLink ? (pLink.getAttribute('href') || '').replace(/products(\.html)?$/, '') : '';
     var pUrl = base ? base : '';
 
     var PRODUCTS = [
@@ -60,18 +60,18 @@ document.addEventListener('DOMContentLoaded', function () {
       PRODUCTS.forEach(function (grp) {
         h += '<div class="mh">' + grp[0] + '</div>';
         grp[1].forEach(function (it) {
-          h += '<a href="' + pUrl + it[0] + '">' + it[1] + '</a>';
+          h += '<a href="' + pUrl + it[0].replace(/\.html$/, '') + '">' + it[1] + '</a>';
         });
       });
-      h += '<a class="all" href="' + pUrl + 'products.html">All equipment →</a></div>';
+      h += '<a class="all" href="' + pUrl + 'products">All equipment →</a></div>';
       return h;
     }
     function buildTypes() {
       var h = '<div class="dropdown types">';
       PROJECTS.forEach(function (it) {
-        h += '<a href="' + pUrl + 'projects.html#' + it[0] + '">' + it[1] + '</a>';
+        h += '<a href="' + pUrl + 'projects#' + it[0] + '">' + it[1] + '</a>';
       });
-      h += '<a class="all" href="' + pUrl + 'projects.html">All projects →</a></div>';
+      h += '<a class="all" href="' + pUrl + 'projects">All projects →</a></div>';
       return h;
     }
 
